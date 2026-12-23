@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='10' r='6.5' fill='%23FF9FC7'/%3E%3Ccircle cx='29.5' cy='17' r='6.5' fill='%23FFD166'/%3E%3Ccircle cx='26' cy='28' r='6.5' fill='%23A0E7C5'/%3E%3Ccircle cx='14' cy='28' r='6.5' fill='%23A9D6FF'/%3E%3Ccircle cx='10.5' cy='17' r='6.5' fill='%23D7B8FF'/%3E%3Ccircle cx='20' cy='20' r='6.2' fill='%23FFFDF8'/%3E%3C/svg%3E">
+  <title>What If You Held — Crypto &amp; Memecoin Time Machine</title>
+  <meta name="description" content="Pastel DCA and Buy-and-Hold calculator for crypto and memecoins across major chains. Watch animated highs, lows, and export PNG or video clips for X.">
+  <meta property="og:title" content="What If You Held — Crypto & Memecoin Time Machine">
+  <meta property="og:description" content="Cozy animated DCA & Buy-and-Hold calculator for crypto and memecoins across major chains.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="What If You Held — Crypto & Memecoin Time Machine">
+  <meta name="twitter:description" content="Animated DCA & Buy-and-Hold calculator for crypto and memecoins across major chains. Made by @nexora_28.">
+  <meta name="twitter:creator" content="@nexora_28">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="dca-engine.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <!-- Cozy pastel sky with rainbow arch & floating flowers -->
+  <div class="meadow-bg" aria-hidden="true">
+    <svg class="sky-rainbow" viewBox="0 0 900 260" fill="none">
+      <path d="M40 250 A410 410 0 0 1 860 250" stroke="#FFB3D1" stroke-width="24" stroke-linecap="round" opacity="0.55"/>
+      <path d="M68 250 A382 382 0 0 1 832 250" stroke="#FFD6A5" stroke-width="22" stroke-linecap="round" opacity="0.55"/>
+      <path d="M96 250 A354 354 0 0 1 804 250" stroke="#FFF3B0" stroke-width="22" stroke-linecap="round" opacity="0.6"/>
+      <path d="M124 250 A326 326 0 0 1 776 250" stroke="#B8F2D6" stroke-width="22" stroke-linecap="round" opacity="0.55"/>
+      <path d="M152 250 A298 298 0 0 1 748 250" stroke="#BDE0FE" stroke-width="22" stroke-linecap="round" opacity="0.55"/>
+      <path d="M180 250 A270 270 0 0 1 720 250" stroke="#DEC5FF" stroke-width="22" stroke-linecap="round" opacity="0.52"/>
+    </svg>
+
+    <svg class="bg-flower f1" viewBox="0 0 60 60">
+      <g transform="translate(30,30)">
+        <circle cx="0" cy="-14" r="10" fill="#FFC2DC"/>
+        <circle cx="13" cy="-4" r="10" fill="#FFC2DC"/>
+        <circle cx="8" cy="11" r="10" fill="#FFC2DC"/>
+        <circle cx="-8" cy="11" r="10" fill="#FFC2DC"/>
+        <circle cx="-13" cy="-4" r="10" fill="#FFC2DC"/>
+        <circle cx="0" cy="0" r="8" fill="#FFE680"/>
+      </g>
+    </svg>
+    <svg class="bg-flower f2" viewBox="0 0 60 60">
+      <g transform="translate(30,30)">
+        <circle cx="0" cy="-14" r="9" fill="#FFFFFF"/>
+        <circle cx="13" cy="-4" r="9" fill="#FFFFFF"/>
+        <circle cx="8" cy="11" r="9" fill="#FFFFFF"/>
+        <circle cx="-8" cy="11" r="9" fill="#FFFFFF"/>
+        <circle cx="-13" cy="-4" r="9" fill="#FFFFFF"/>
+        <circle cx="0" cy="0" r="7" fill="#FFD166"/>
+      </g>
+    </svg>
+    <svg class="bg-flower f3" viewBox="0 0 60 60">
+      <g transform="translate(30,30)">
+        <circle cx="0" cy="-14" r="10" fill="#DEC5FF"/>
+        <circle cx="13" cy="-4" r="10" fill="#DEC5FF"/>
+        <circle cx="8" cy="11" r="10" fill="#DEC5FF"/>
+        <circle cx="-8" cy="11" r="10" fill="#DEC5FF"/>
+        <circle cx="-13" cy="-4" r="10" fill="#DEC5FF"/>
+        <circle cx="0" cy="0" r="7" fill="#FFF3B0"/>
+      </g>
+    </svg>
+    <svg class="bg-flower f4" viewBox="0 0 60 60">
+      <g transform="translate(30,30)">
+        <circle cx="0" cy="-13" r="9" fill="#BDE0FE"/>
+        <circle cx="12" cy="-4" r="9" fill="#BDE0FE"/>
+        <circle cx="8" cy="10" r="9" fill="#BDE0FE"/>
+        <circle cx="-8" cy="10" r="9" fill="#BDE0FE"/>
+        <circle cx="-12" cy="-4" r="9" fill="#BDE0FE"/>
+        <circle cx="0" cy="0" r="6.5" fill="#FFE680"/>
+      </g>
+    </svg>
+    <svg class="bg-flower f5" viewBox="0 0 60 60">
+      <path d="M30 48 C18 42 16 22 24 14 L30 22 L36 14 C44 22 42 42 30 48Z" fill="#FFB3C6"/>
+      <path d="M30 48 L30 58" stroke="#80D4A8" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+    <svg class="bg-flower f6" viewBox="0 0 60 60">
+      <g transform="translate(30,30)">
+        <circle cx="0" cy="-13" r="9" fill="#FFD6A5"/>
+        <circle cx="12" cy="-4" r="9" fill="#FFD6A5"/>
+        <circle cx="8" cy="10" r="9" fill="#FFD6A5"/>
+        <circle cx="-8" cy="10" r="9" fill="#FFD6A5"/>
+        <circle cx="-12" cy="-4" r="9" fill="#FFD6A5"/>
+        <circle cx="0" cy="0" r="6.5" fill="#FFFFFF"/>
+      </g>
+    </svg>
+    <svg class="bg-flower f7" viewBox="0 0 60 60">
+      <g transform="translate(30,30)">
+        <circle cx="0" cy="-14" r="10" fill="#FFB3D1"/>
+        <circle cx="13" cy="-4" r="10" fill="#FFB3D1"/>
+        <circle cx="8" cy="11" r="10" fill="#FFB3D1"/>
+        <circle cx="-8" cy="11" r="10" fill="#FFB3D1"/>
+        <circle cx="-13" cy="-4" r="10" fill="#FFB3D1"/>
+        <circle cx="0" cy="0" r="7" fill="#FFF7C2"/>
+      </g>
+    </svg>
+    <svg class="bg-flower f8" viewBox="0 0 60 60">
+      <g transform="translate(30,30)">
+        <circle cx="0" cy="-13" r="9" fill="#C9F4DF"/>
+        <circle cx="12" cy="-4" r="9" fill="#C9F4DF"/>
+        <circle cx="8" cy="10" r="9" fill="#C9F4DF"/>
+        <circle cx="-8" cy="10" r="9" fill="#C9F4DF"/>
+        <circle cx="-12" cy="-4" r="9" fill="#C9F4DF"/>
+        <circle cx="0" cy="0" r="6.5" fill="#FFB3D1"/>
+      </g>
+    </svg>
+    <span class="bg-sparkle s1">✦</span>
+    <span class="bg-sparkle s2">✧</span>
+    <span class="bg-sparkle s3">✦</span>
+    <span class="bg-sparkle s4">✿</span>
+    <span class="bg-sparkle s5">❀</span>
+  </div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="32" height="32">
+            <circle cx="20" cy="10" r="6.5" fill="#FF9FC7"/>
+            <circle cx="29.5" cy="17" r="6.5" fill="#FFD166"/>
+            <circle cx="26" cy="28" r="6.5" fill="#A0E7C5"/>
+            <circle cx="14" cy="28" r="6.5" fill="#A9D6FF"/>
+            <circle cx="10.5" cy="17" r="6.5" fill="#D7B8FF"/>
+            <circle cx="20" cy="20" r="6.2" fill="#FFFDF8"/>
+            <circle cx="17.8" cy="19.2" r="1.1" fill="#3B2D3E"/>
+            <circle cx="22.2" cy="19.2" r="1.1" fill="#3B2D3E"/>
+            <path d="M18.2 21.8 Q20 23.4 21.8 21.8" stroke="#3B2D3E" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">What If You Held</h1>
+          <p class="brand-sub">DCA &amp; Buy-and-Hold Crypto Time Machine</p>
+        </div>
+      </div>
+
+      <div class="share-actions" role="group" aria-label="Export and share results">
+        <button type="button" class="btn btn-soft" id="btn-save-png">Save PNG</button>
+        <button type="button" class="btn btn-soft" id="btn-export-video">Export Video</button>
+        <button type="button" class="btn btn-ghost" id="btn-copy-link">Copy Link</button>
+        <button type="button" class="btn btn-primary" id="btn-post-x">Post on X</button>
+      </div>
+    </header>
+
+    <section class="controls-card" aria-label="Simulation settings">
+      <div class="mode-switch" role="group" aria-label="Strategy mode">
+        <button type="button" class="mode-btn is-active" data-mode="dca">
+          <span class="mode-title">DCA Mode</span>
+          <span class="mode-desc">Buy regularly over time</span>
+        </button>
+        <button type="button" class="mode-btn" data-mode="hodl">
+          <span class="mode-title">Buy &amp; Hold (No DCA)</span>
+          <span class="mode-desc">Buy once &amp; hold till now</span>
+        </button>
+      </div>
+
+      <form id="search-form" class="search-row" autocomplete="off">
+        <div class="search-wrap">
+          <label for="coin-input" class="sr-only">Search any coin, memecoin, or paste contract address</label>
+          <input
+            id="coin-input"
+            type="text"
+            placeholder="Search any coin, memecoin, or paste contract address..."
+            role="combobox"
+            aria-expanded="false"
+            aria-controls="search-results"
+            aria-autocomplete="list"
+            spellcheck="false"
+          >
+          <ul id="search-results" class="search-dropdown" role="listbox" hidden></ul>
+        </div>
+        <button type="submit" class="btn btn-secondary" id="btn-go">Load</button>
+      </form>
+
+      <div class="strip-block">
+        <span class="strip-label" id="chain-label">Major Chains</span>
+        <div class="chain-strip" role="group" aria-labelledby="chain-label" id="chain-strip"></div>
+      </div>
+
+      <div class="strip-block">
+        <span class="strip-label" id="preset-label">Popular Coins</span>
+        <div class="preset-strip" role="group" aria-labelledby="preset-label" id="preset-strip"></div>
+      </div>
+
+      <div class="params-row">
+        <div class="param-group">
+          <label class="param-label" for="amount-input" id="amount-label">Buy amount</label>
+          <div class="amount-wrap">
+            <span class="amount-prefix" aria-hidden="true">$</span>
+            <input id="amount-input" type="number" min="1" max="1000000" step="1" value="20" inputmode="decimal">
+          </div>
+          <div class="pill-row" role="group" aria-label="Quick amounts" id="amount-pills"></div>
+        </div>
+
+        <div class="param-group" id="freq-group">
+          <span class="param-label" id="freq-label">How often</span>
+          <div class="segmented" role="group" aria-labelledby="freq-label">
+            <button type="button" class="seg-btn" data-every="1">Daily</button>
+            <button type="button" class="seg-btn is-active" data-every="7">Weekly</button>
+            <button type="button" class="seg-btn" data-every="30">Monthly</button>
+          </div>
+        </div>
+
+        <div class="param-group">
+          <span class="param-label" id="days-label">Timeframe</span>
+          <div class="segmented" role="group" aria-labelledby="days-label">
+            <button type="button" class="seg-btn" data-days="30">30D</button>
+            <button type="button" class="seg-btn" data-days="90">90D</button>
+            <button type="button" class="seg-btn" data-days="180">180D</button>
+            <button type="button" class="seg-btn" data-days="ytd">YTD</button>
+            <button type="button" class="seg-btn is-active" data-days="365">1Y</button>
+            <button type="button" class="seg-btn" data-days="730">2Y</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <main class="stage-card is-up" id="stage-card" aria-live="polite">
+      <div class="stage-rainbow-bar" aria-hidden="true"></div>
+
+      <div class="stage-header">
+        <div class="coin-identity">
+          <span class="coin-ticker" id="active-coin">$BTC</span>
+          <span class="coin-fullname" id="active-name">Bitcoin</span>
+          <span class="source-badge" id="active-source">BINANCE</span>
+          <span class="mode-badge" id="active-mode-badge">Weekly DCA</span>
+        </div>
+        <div class="live-meta mono">
+          <span id="live-date">--</span>
+          <span class="meta-dot" aria-hidden="true">&middot;</span>
+          <span id="live-price">$--</span>
+        </div>
+      </div>
+
+      <div class="hero-layout">
+        <div class="hero-readout">
+          <div class="hero-value-row">
+            <span class="hero-value mono" id="hero-value">$0.00</span>
+            <span class="roi-pill mono" id="hero-roi">+0.0%</span>
+          </div>
+          <div class="hero-sub mono">
+            <span class="sub-chip profit-chip" id="hero-profit">+$0.00</span>
+            <span class="sub-chip">Put in: <strong id="hero-invested">$0.00</strong></span>
+            <span class="sub-chip">Bag: <strong id="hero-coins">0 BTC</strong></span>
+          </div>
+        </div>
+
+        <!-- Mochi: original kawaii meadow buddy (own design) -->
+        <div class="mascot-wrap mood-cozy" id="mascot-wrap" aria-hidden="true">
+          <div class="mascot-fx fx-sparkle">✦</div>
+          <div class="mascot-fx fx-heart">♡</div>
+          <div class="mascot-fx fx-sweat"></div>
+          <svg class="mascot-svg" viewBox="0 0 110 100" fill="none">
+            <!-- Little flower sprout on head -->
+            <g class="mascot-sprout">
+              <path d="M55 21 C55 15 57 12 58 10" stroke="#53B886" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="58" cy="8" r="3.2" fill="#FF9FC7"/>
+              <circle cx="62" cy="10.5" r="3.2" fill="#FFD166"/>
+              <circle cx="54" cy="10.5" r="3.2" fill="#BDE0FE"/>
+              <circle cx="58" cy="10.5" r="2.2" fill="#FFFDF8"/>
+            </g>
+            <!-- Soft ground shadow -->
+            <ellipse cx="55" cy="91" rx="28" ry="5" fill="#EAD5E4"/>
+            <!-- Little round ears -->
+            <circle cx="31" cy="29" r="10.5" fill="#FFFDF8" stroke="#5A4656" stroke-width="2.8"/>
+            <circle cx="31" cy="29" r="5" fill="#FFD6E7"/>
+            <circle cx="79" cy="29" r="10.5" fill="#FFFDF8" stroke="#5A4656" stroke-width="2.8"/>
+            <circle cx="79" cy="29" r="5" fill="#FFD6E7"/>
+            <!-- Chubby paws -->
+            <ellipse class="paw-l" cx="21" cy="60" rx="8" ry="6.5" fill="#FFFDF8" stroke="#5A4656" stroke-width="2.6"/>
+            <ellipse class="paw-r" cx="89" cy="60" rx="8" ry="6.5" fill="#FFFDF8" stroke="#5A4656" stroke-width="2.6"/>
+            <!-- Main round marshmallow body -->
+            <rect x="22" y="21" width="66" height="65" rx="31" fill="#FFFDF8" stroke="#5A4656" stroke-width="2.8"/>
+            <!-- Cute pastel scarf -->
+            <path d="M27 72 Q55 81 83 72 L81 79 Q55 87 29 79 Z" fill="#FFB3D1" stroke="#5A4656" stroke-width="2"/>
+            <!-- Rosy blush cheeks -->
+            <ellipse cx="36" cy="57" rx="7.5" ry="4.5" fill="#FFB3CC" opacity="0.8"/>
+            <ellipse cx="74" cy="57" rx="7.5" ry="4.5" fill="#FFB3CC" opacity="0.8"/>
+
+            <!-- Expression: cozy / gentle smile -->
+            <g class="face face-cozy">
+              <circle cx="43" cy="49" r="3.4" fill="#4A3748"/>
+              <circle cx="42" cy="47.8" r="1.1" fill="#FFFFFF"/>
+              <circle cx="67" cy="49" r="3.4" fill="#4A3748"/>
+              <circle cx="66" cy="47.8" r="1.1" fill="#FFFFFF"/>
+              <path d="M49 56 Q52 59.5 55 56 Q58 59.5 61 56" stroke="#4A3748" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+            </g>
+
+            <!-- Expression: happy profit sparkle eyes -->
+            <g class="face face-happy">
+              <path d="M38 51 Q43 44 48 51" stroke="#4A3748" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+              <path d="M62 51 Q67 44 72 51" stroke="#4A3748" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+              <path d="M49 55 Q55 64 61 55 Z" fill="#FF85A1" stroke="#4A3748" stroke-width="2" stroke-linejoin="round"/>
+            </g>
+
+            <!-- Expression: cute nervous dip -->
+            <g class="face face-sweat">
+              <path d="M39 48 Q43 52 47 48" stroke="#4A3748" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+              <path d="M63 48 Q67 52 71 48" stroke="#4A3748" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+              <path d="M48 60 Q51.5 56 55 60 Q58.5 56 62 60" stroke="#4A3748" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+              <ellipse cx="42" cy="54" rx="2.4" ry="1.8" fill="#8CCBFF"/>
+              <ellipse cx="68" cy="54" rx="2.4" ry="1.8" fill="#8CCBFF"/>
+            </g>
+          </svg>
+          <span class="mascot-caption" id="mascot-caption">cozy vibes</span>
+        </div>
+      </div>
+
+      <p class="data-notice" id="data-notice" hidden></p>
+
+      <div class="chart-frame" id="chart-frame">
+        <canvas id="dca-chart" aria-label="Animated chart showing portfolio value over time versus total money put in"></canvas>
+        <div class="chart-tooltip mono" id="chart-tooltip" hidden></div>
+
+        <div class="state-overlay" id="loading-overlay">
+          <svg class="loader-flower" viewBox="0 0 48 48" aria-hidden="true">
+            <circle cx="24" cy="11" r="7" fill="#FF9FC7"/>
+            <circle cx="36" cy="20" r="7" fill="#FFD166"/>
+            <circle cx="31" cy="34" r="7" fill="#9EE7C5"/>
+            <circle cx="17" cy="34" r="7" fill="#A9D6FF"/>
+            <circle cx="12" cy="20" r="7" fill="#D7B8FF"/>
+            <circle cx="24" cy="24" r="6" fill="#FFFDF8"/>
+          </svg>
+          <span id="loading-text">Gathering flower petals &amp; price candles...</span>
+        </div>
+
+        <div class="state-overlay state-error" id="error-overlay" hidden>
+          <p id="error-text">Could not load price data.</p>
+          <button type="button" class="btn btn-secondary" id="btn-retry">Try Again</button>
+        </div>
+      </div>
+
+      <div class="playback-bar">
+        <div class="playback-btns">
+          <button type="button" class="btn btn-playback" id="btn-play-pause" aria-label="Pause animation">Pause</button>
+          <button type="button" class="btn btn-soft btn-sm" id="btn-replay">Replay</button>
+          <button type="button" class="btn btn-soft btn-sm mono" id="btn-speed" aria-label="Animation speed">1x</button>
+        </div>
+        <div class="scrubber-wrap">
+          <label for="scrubber" class="sr-only">Timeline position</label>
+          <input id="scrubber" type="range" min="0" max="1" value="0" step="1">
+          <span class="day-counter mono" id="day-counter">Day 0 / 0</span>
+        </div>
+      </div>
+    </main>
+
+    <section class="stats-grid" aria-label="Simulation summary">
+      <article class="stat-card">
+        <span class="stat-label">Total Put In</span>
+        <strong class="stat-value mono" id="stat-invested">$--</strong>
+        <span class="stat-sub mono" id="stat-buys">-- buys</span>
+      </article>
+
+      <article class="stat-card stat-peak">
+        <span class="stat-label">Peak Value (ATH)</span>
+        <strong class="stat-value mono" id="stat-peak">$--</strong>
+        <span class="stat-sub mono" id="stat-peak-date">--</span>
+      </article>
+
+      <article class="stat-card stat-low">
+        <span class="stat-label">Deepest Dip</span>
+        <strong class="stat-value mono" id="stat-low">$--</strong>
+        <span class="stat-sub mono" id="stat-low-date">--</span>
+      </article>
+
+      <article class="stat-card stat-compare">
+        <span class="stat-label" id="stat-compare-label">Buy &amp; Hold (Day 1)</span>
+        <strong class="stat-value mono" id="stat-compare">$--</strong>
+        <span class="stat-sub mono" id="stat-compare-roi">--</span>
+      </article>
+    </section>
+
+    <footer class="footer">
+      <p class="footer-credit">Made by <a href="https://x.com/nexora_28" target="_blank" rel="noopener noreferrer">@nexora_28</a></p>
+      <p>Free public data across major chains via Binance, GeckoTerminal &amp; DexScreener. No fees/slippage modeled, not financial advice.</p>
+    </footer>
+  </div>
+</body>
+</html>
