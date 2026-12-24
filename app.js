@@ -162,8 +162,8 @@
 
   var DCA_AMOUNTS = [10, 20, 50, 100];
   var HODL_AMOUNTS = [50, 100, 500, 1000];
-  var SPEEDS = [1, 2, 4];
-  var BASE_DURATION_MS = 5500;
+  var SPEEDS = [0.5, 1, 2, 4];
+  var BASE_DURATION_MS = 8500;
   var prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   var els = {
@@ -232,7 +232,7 @@
     amount: 20,
     every: 7,
     days: 365,
-    speedIdx: 0,
+    speedIdx: 1,
     playing: false,
     progress: 0,
     hoverIndex: null,
@@ -1876,8 +1876,8 @@
     var meta = snapshotExportMeta();
     var oc = off.getContext("2d");
     var lastIdx = Math.max(tl.series.length - 1, 1);
-    var animateMs = 3600;
-    var holdMs = 900;
+    var animateMs = 9000;
+    var holdMs = 2000;
     var totalMs = animateMs + holdMs;
     var origLabel = els.btnExportVideo.textContent;
 
