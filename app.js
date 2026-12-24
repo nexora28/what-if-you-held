@@ -1695,7 +1695,19 @@
     window.open("https://twitter.com/intent/tweet?text=" + encodeURIComponent(text), "_blank", "noopener,noreferrer");
   }
 
-  function renderExportFrame(oc, W, H, tl, progress) {
+  function snapshotExportMeta() {
+    return {
+      coin: state.coin,
+      coinName: state.coinName,
+      mode: state.mode,
+      amount: state.amount,
+      cadenceWord: cadenceWord(),
+      sourceLabel: state.sourceLabel
+    };
+  }
+
+  function renderExportFrame(oc, W, H, tl, progress, meta) {
+    var m = meta || snapshotExportMeta();
     var cur = getInterpolatedPoint(tl.series, progress);
     var up = cur.value >= cur.totalInvested - 0.001;
 
@@ -1743,15 +1755,15 @@
     oc.textBaseline = "middle";
     oc.fillStyle = "#3B2D3E";
     oc.font = "700 28px 'Fredoka', system-ui, sans-serif";
-    var headTitle = "$" + state.coin + (state.coinName && state.coinName !== state.coin ? "  " + state.coinName : "");
+    var headTitle = "$" + m.coin + (m.coinName && m.coinName !== m.coin ? "  " + m.coinName : "");
     oc.fillText(headTitle, 64, 78);
 
     oc.textAlign = "right";
     oc.fillStyle = "#705D76";
     oc.font = "700 18px 'JetBrains Mono', monospace";
-    var planText = state.mode === "hodl"
-      ? "Buy & Hold " + E.formatMoney(state.amount)
-      : E.formatMoney(state.amount) + "/" + cadenceWord() + " DCA";
+    var planText = m.mode === "hodl"
+      ? "Buy & Hold " + E.formatMoney(m.amount)
+      : E.formatMoney(m.amount) + "/" + m.cadenceWord + " DCA";
     oc.fillText(planText + "  |  " + cur.date, W - 64, 78);
 
     // Big live value + ROI pill
@@ -1790,30 +1802,31 @@
       196
     );
 
-    // Chart area
+    // Chart area scaled to frame height so bottom watermark never overlaps
     oc.save();
     oc.translate(46, 218);
-    drawChart(oc, W - 92, 392, tl, progress, null, { isExport: true });
+    drawChart(oc, W - 92, H - 280, tl, progress, null, { isExport: true });
     oc.restore();
 
     oc.fillStyle = "#8C7592";
     oc.font = "600 14px 'Nunito', system-ui, sans-serif";
     oc.textAlign = "right";
-    oc.fillText("What If You Held  |  Made by @nexora_28  |  " + state.sourceLabel + "  |  Not financial advice", W - 64, H - 44);
+    oc.fillText("What If You Held  |  Made by @nexora_28  |  " + m.sourceLabel + "  |  Not financial advice", W - 64, H - 44);
   }
 
   function savePng() {
     if (!state.timeline) return;
-    var W = 1200;
-    var H = 675;
+    var W = 1280;
+    var H = 720;
+    var meta = snapshotExportMeta();
     var off = document.createElement("canvas");
     off.width = W;
     off.height = H;
     var oc = off.getContext("2d");
-    renderExportFrame(oc, W, H, state.timeline, state.timeline.series.length - 1);
+    renderExportFrame(oc, W, H, state.timeline, state.timeline.series.length - 1, meta);
 
     var a = document.createElement("a");
-    a.download = "what-if-" + state.mode + "-" + state.coin.toLowerCase() + ".png";
+    a.download = "what-if-" + meta.mode + "-" + meta.coin.toLowerCase() + ".png";
     a.href = off.toDataURL("image/png");
     document.body.appendChild(a);
     a.click();
@@ -1821,8 +1834,8 @@
     flashButton(els.btnSavePng, "Saved PNG!");
   }
 
-  function pickVideoMime() {
-    if (typeof MediaRecorder === "undefined") return null;
+  function getVideoMimeCandidates() {
+    if (typeof MediaRecorder === "undefined") return [];
     var candidates = [
       "video/mp4;codecs=avc1.42E01E",
       "video/mp4",
@@ -1830,94 +1843,168 @@
       "video/webm;codecs=vp8",
       "video/webm"
     ];
+    var supported = [];
     for (var i = 0; i < candidates.length; i++) {
       if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(candidates[i])) {
-        return candidates[i];
+        supported.push(candidates[i]);
       }
     }
-    return "video/webm";
+    supported.push("");
+    return supported;
   }
 
   function exportVideo() {
     if (!state.timeline || state.exportingVideo) return;
+    // 1280x720 (even, divisible by 16) avoids H.264/MP4 odd-height failures on 1200x675
+    var W = 1280;
+    var H = 720;
     var off = document.createElement("canvas");
-    off.width = 1200;
-    off.height = 675;
+    off.width = W;
+    off.height = H;
     if (typeof off.captureStream !== "function" || typeof MediaRecorder === "undefined") {
       flashButton(els.btnExportVideo, "Not supported");
       return;
     }
 
-    var mime = pickVideoMime();
-    var stream;
-    var recorder;
-    try {
-      stream = off.captureStream(30);
-      recorder = mime ? new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 4000000 }) : new MediaRecorder(stream);
-    } catch (_) {
+    var candidates = getVideoMimeCandidates();
+    if (!candidates.length) {
       flashButton(els.btnExportVideo, "Not supported");
       return;
     }
 
-    state.exportingVideo = true;
-    els.btnExportVideo.disabled = true;
-    var origLabel = els.btnExportVideo.textContent;
-    els.btnExportVideo.textContent = "Exporting 0%";
-
-    var isMp4 = Boolean(mime && mime.indexOf("mp4") !== -1);
-    var chunks = [];
-    recorder.ondataavailable = function (ev) {
-      if (ev.data && ev.data.size > 0) chunks.push(ev.data);
-    };
-    recorder.onstop = function () {
-      var blob = new Blob(chunks, { type: isMp4 ? "video/mp4" : "video/webm" });
-      var url = URL.createObjectURL(blob);
-      var a = document.createElement("a");
-      a.download = "what-if-" + state.mode + "-" + state.coin.toLowerCase() + (isMp4 ? ".mp4" : ".webm");
-      a.href = url;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(function () {
-        URL.revokeObjectURL(url);
-      }, 4000);
-      state.exportingVideo = false;
-      els.btnExportVideo.disabled = false;
-      els.btnExportVideo.textContent = "Saved Video!";
-      setTimeout(function () {
-        els.btnExportVideo.textContent = origLabel;
-      }, 1800);
-    };
-
-    var oc = off.getContext("2d");
     var tl = state.timeline;
+    var meta = snapshotExportMeta();
+    var oc = off.getContext("2d");
     var lastIdx = Math.max(tl.series.length - 1, 1);
     var animateMs = 3600;
     var holdMs = 900;
     var totalMs = animateMs + holdMs;
-    var startTs = performance.now();
+    var origLabel = els.btnExportVideo.textContent;
 
-    recorder.start(100);
+    state.exportingVideo = true;
+    els.btnExportVideo.disabled = true;
+    els.btnExportVideo.textContent = "Exporting 0%";
 
-    function step(now) {
-      var elapsed = now - startTs;
-      var t = Math.min(1, elapsed / animateMs);
-      var progress = t * lastIdx;
-      renderExportFrame(oc, 1200, 675, tl, progress);
-      var pct = Math.min(100, Math.round((elapsed / totalMs) * 100));
-      els.btnExportVideo.textContent = "Exporting " + pct + "%";
+    function finishExport(message) {
+      state.exportingVideo = false;
+      els.btnExportVideo.disabled = false;
+      els.btnExportVideo.textContent = message;
+      setTimeout(function () {
+        els.btnExportVideo.textContent = origLabel;
+      }, 1800);
+    }
 
-      if (elapsed < totalMs) {
-        requestAnimationFrame(step);
-      } else {
-        recorder.stop();
+    function runAttempt(candidateIdx) {
+      if (candidateIdx >= candidates.length) {
+        finishExport("Export failed");
+        return;
+      }
+
+      // Paint frame 0 before captureStream() and recorder.start() so the stream isn't blank
+      renderExportFrame(oc, W, H, tl, 0, meta);
+
+      var mime = candidates[candidateIdx];
+      var stream;
+      var recorder;
+      var stopped = false;
+      var failed = false;
+      var chunks = [];
+
+      function cleanupStream() {
+        if (!stream) return;
         stream.getTracks().forEach(function (track) {
           track.stop();
         });
       }
+
+      try {
+        stream = off.captureStream(30);
+        var opts = mime ? { mimeType: mime, videoBitsPerSecond: 4000000 } : { videoBitsPerSecond: 4000000 };
+        recorder = new MediaRecorder(stream, opts);
+      } catch (_) {
+        cleanupStream();
+        runAttempt(candidateIdx + 1);
+        return;
+      }
+
+      var actualMime = (recorder.mimeType || mime || "video/webm").toLowerCase();
+      var isMp4 = actualMime.indexOf("mp4") !== -1;
+
+      recorder.ondataavailable = function (ev) {
+        if (ev.data && ev.data.size > 0) chunks.push(ev.data);
+      };
+
+      recorder.onerror = function () {
+        if (failed) return;
+        failed = true;
+        cleanupStream();
+        try {
+          if (recorder.state !== "inactive") recorder.stop();
+        } catch (_) {
+          // Already stopped
+        }
+        runAttempt(candidateIdx + 1);
+      };
+
+      recorder.onstop = function () {
+        cleanupStream();
+        if (failed) return;
+        var blobType = isMp4 ? "video/mp4" : "video/webm";
+        var blob = new Blob(chunks, { type: blobType });
+        if (!blob.size) {
+          runAttempt(candidateIdx + 1);
+          return;
+        }
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.download = "what-if-" + meta.mode + "-" + meta.coin.toLowerCase() + (isMp4 ? ".mp4" : ".webm");
+        a.href = url;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () {
+          URL.revokeObjectURL(url);
+        }, 4000);
+        finishExport("Saved Video!");
+      };
+
+      try {
+        recorder.start(100);
+      } catch (_) {
+        failed = true;
+        cleanupStream();
+        runAttempt(candidateIdx + 1);
+        return;
+      }
+
+      var startTs = performance.now();
+      function step(now) {
+        if (failed || stopped) return;
+        var elapsed = now - startTs;
+        var t = Math.min(1, elapsed / animateMs);
+        var progress = t * lastIdx;
+        renderExportFrame(oc, W, H, tl, progress, meta);
+        var pct = Math.min(100, Math.round((elapsed / totalMs) * 100));
+        els.btnExportVideo.textContent = "Exporting " + pct + "%";
+
+        if (elapsed < totalMs) {
+          requestAnimationFrame(step);
+        } else {
+          stopped = true;
+          try {
+            if (recorder.state !== "inactive") recorder.stop();
+          } catch (_) {
+            failed = true;
+            cleanupStream();
+            runAttempt(candidateIdx + 1);
+          }
+        }
+      }
+
+      requestAnimationFrame(step);
     }
 
-    requestAnimationFrame(step);
+    runAttempt(0);
   }
 
   // Event Wiring
