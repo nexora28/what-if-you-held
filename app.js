@@ -1877,7 +1877,7 @@
     var oc = off.getContext("2d");
     var lastIdx = Math.max(tl.series.length - 1, 1);
     var animateMs = 9000;
-    var holdMs = 2000;
+    var holdMs = 5000;
     var totalMs = animateMs + holdMs;
     var origLabel = els.btnExportVideo.textContent;
 
